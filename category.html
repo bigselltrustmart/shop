@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collection — Bigsell Trust Mart</title>
+  <meta name="description" content="Explore a handpicked collection of authentic Bangladeshi products. Ten products with honest prices — call us for buying any products.">
+  <meta name="theme-color" content="#006a4e">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <noscript>
+    <p class="noscript">Bigsell Trust Mart needs JavaScript to show this collection. Please enable it, or call us to place an order.</p>
+  </noscript>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-note"><span class="flag" aria-hidden="true"></span> Authentic products from Bangladeshi makers</p>
+      <p class="topbar-call">Call us for buying: <a data-phone-link data-phone-text href="tel:+8801712345678">+880 1712-345678</a></p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Bigsell Trust Mart home">
+        <img class="brand-logo" src="images/logo.svg" alt="" width="44" height="44" decoding="async">
+        <span class="brand-text">
+          <strong>Bigsell Trust Mart</strong>
+          <small>Authentic. Handpicked. Homegrown.</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-dropdown">
+            <button class="nav-drop-btn active" type="button" aria-expanded="false" aria-controls="navCategoryMenu" aria-current="page">
+              Categories <span class="caret" aria-hidden="true">⌄</span>
+            </button>
+            <div class="dropdown-menu" id="navCategoryMenu"></div>
+          </li>
+          <li><a class="nav-link" href="index.html#categories">All Products</a></li>
+          <li><a class="nav-link" href="about.html">About Us</a></li>
+          <li><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary nav-call" data-phone-link href="tel:+8801712345678">
+          <span aria-hidden="true">📞</span>
+          <span data-phone-text>Call to order</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cat-hero" id="catHero">
+      <span class="cat-hero-emoji" id="catEmoji" aria-hidden="true">🥻</span>
+      <div class="container cat-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html#categories">Collections</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" id="crumbCurrent">Collection</span>
+        </nav>
+        <p class="cat-kicker" id="catKicker">Collection 01 · 10 products</p>
+        <h1 id="catTitle">Jamdani Saree</h1>
+        <p class="cat-desc" id="catDesc">Handwoven on the looms of Dhaka and Tangail.</p>
+        <div class="cat-meta">
+          <span id="catMetaProducts">10 products</span>
+          <span id="catMetaNote">Prices in BDT</span>
+          <span>Handpicked in Bangladesh</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="call-band call-band--compact" aria-labelledby="catCallTitle">
+      <div class="container call-band-inner">
+        <span class="call-band-badge" aria-hidden="true">📞</span>
+        <div class="call-band-copy">
+          <h2 id="catCallTitle">Call us for Buying any Products</h2>
+          <p>No cart or online checkout here. Tap any price button for details, then call or WhatsApp us to order.</p>
+        </div>
+        <div class="call-band-actions">
+          <a class="btn btn-light" data-phone-link href="tel:+8801712345678">
+            <span aria-hidden="true">📞</span> <span data-phone-text>Call us</span>
+          </a>
+          <a class="btn btn-outline-light" data-whatsapp-link href="#" target="_blank" rel="noopener">
+            <span aria-hidden="true">💬</span> WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container category-main" id="categoryView">
+      <div class="category-toolbar">
+        <p class="category-count" id="categoryCount">10 products in this collection</p>
+        <a class="back-link" href="index.html#categories">← All collections</a>
+      </div>
+
+      <div class="product-grid product-grid--category" id="categoryProducts"></div>
+
+      <nav class="pager" id="categoryPager" aria-label="Browse other collections"></nav>
+
+      <section class="related" aria-labelledby="relatedTitle">
+        <div class="related-head">
+          <h2 id="relatedTitle">Keep exploring</h2>
+          <a class="link-arrow" href="index.html#categories">All 10 collections <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="chips" id="relatedCategories"></div>
+      </section>
+    </div>
+
+    <div class="container not-found" id="categoryNotFound" hidden>
+      <div class="not-found-card">
+        <span aria-hidden="true">🧭</span>
+        <h2>That collection isn't here</h2>
+        <p>The link may be incomplete, or the collection may have moved. Browse everything we currently stock from the homepage.</p>
+        <a class="btn btn-primary" href="index.html#categories">Browse all collections</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="index.html" aria-label="Bigsell Trust Mart home">
+            <img class="brand-logo" src="images/logo.svg" alt="" width="44" height="44" decoding="async">
+            <span class="brand-text">
+              <strong>Bigsell Trust Mart</strong>
+              <small>Authentic. Handpicked. Homegrown.</small>
+            </span>
+          </a>
+          <p class="footer-blurb">A small Dhaka-based shop connecting you with Bangladesh's finest makers — one phone call at a time.</p>
+          <p class="footer-note"><span aria-hidden="true">📍</span> <span data-store-address></span></p>
+          <p class="footer-note"><span aria-hidden="true">🕒</span> <span data-store-hours></span></p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Shop</h3>
+          <ul class="footer-links" id="footerCategories"></ul>
+          <a class="footer-all" href="index.html#categories">All products →</a>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="index.html#call">How to buy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Connect with us</h3>
+          <ul class="footer-contact" id="footerContact"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© <span data-year>2026</span> Bigsell Trust Mart. All rights reserved.</p>
+        <p>No cart, no checkout — just call us for buying any products.</p>
+        <!-- <p>Made with ❤️ in Dhaka, Bangladesh.</p> -->
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/images.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

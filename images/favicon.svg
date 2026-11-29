@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#063738"/>
+
+  <g fill="#CA560A">
+    <rect x="21" y="13" width="4.5" height="6" rx="1.5"/>
+    <rect x="29.75" y="13" width="4.5" height="6" rx="1.5"/>
+    <rect x="38.5" y="13" width="4.5" height="6" rx="1.5"/>
+    <rect x="21" y="51" width="4.5" height="6" rx="1.5"/>
+    <rect x="29.75" y="51" width="4.5" height="6" rx="1.5"/>
+    <rect x="38.5" y="51" width="4.5" height="6" rx="1.5"/>
+    <rect x="9" y="24" width="6" height="4.5" rx="1.5"/>
+    <rect x="9" y="35.5" width="6" height="4.5" rx="1.5"/>
+    <rect x="49" y="24" width="6" height="4.5" rx="1.5"/>
+    <rect x="49" y="35.5" width="6" height="4.5" rx="1.5"/>
+  </g>
+
+  <rect x="14" y="18" width="36" height="36" rx="7" fill="#CA560A"/>
+  <rect x="18.5" y="22.5" width="27" height="27" rx="4" fill="#FFFFFF"/>
+
+  <polyline points="23,40 28.5,34 32.5,38 40,29" fill="none" stroke="#CA560A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 40.6 28.2 L 33.9 29.4 L 39.4 34.9 Z" fill="#CA560A"/>
+</svg>
