@@ -1,0 +1,307 @@
+[
+  {
+    "id": "PRD-1001",
+    "slug": "gel-pen-set",
+    "name": "Gel Pen Set (10 Pack)",
+    "categoryId": "CAT-001",
+    "brand": "TrustMart Basics",
+    "sku": "STM-PEN-1001",
+    "description": "Ten smooth-writing gel pens in black, blue and red. Quick-dry ink that does not smudge on normal paper. Good for school, exams and office notes.",
+    "specifications": {
+      "Pack size": "10 pens",
+      "Ink colours": "Black, blue, red",
+      "Tip size": "0.7 mm",
+      "Refillable": "No"
+    },
+    "images": ["images/products/gel-pen-set.jpg"],
+    "price": 320,
+    "salePrice": 260,
+    "variants": [],
+    "stockStatus": "in_stock",
+    "stockQty": 120,
+    "featured": true,
+    "popularity": 92,
+    "createdAt": "2026-11-02",
+    "status": "published",
+    "seo": {
+      "title": "Gel Pen Set (10 Pack) — Smooth Gel Pens | BigSell TrustMart",
+      "description": "Ten gel pens, 0.7 mm, black blue and red. 260 BDT. Cash on Delivery."
+    }
+  },
+  {
+    "id": "PRD-1002",
+    "slug": "hard-cover-notebook-a5",
+    "name": "A5 Hard Cover Notebook",
+    "categoryId": "CAT-001",
+    "brand": "TrustMart Basics",
+    "sku": "STM-NBK-1002",
+    "description": "A5 notebook with a hard cover, elastic band and ribbon marker. 200 ruled pages of 80 gsm paper that takes ink without bleed-through.",
+    "specifications": {
+      "Size": "A5 (148 x 210 mm)",
+      "Pages": "200 ruled",
+      "Paper": "80 gsm",
+      "Cover": "Hard cover with elastic band"
+    },
+    "images": ["images/products/hard-cover-notebook.jpg"],
+    "price": 480,
+    "salePrice": null,
+    "variants": [],
+    "stockStatus": "in_stock",
+    "stockQty": 60,
+    "featured": false,
+    "popularity": 55,
+    "createdAt": "2026-11-08",
+    "status": "published",
+    "seo": {
+      "title": "A5 Hard Cover Notebook — 200 Ruled Pages | BigSell TrustMart",
+      "description": "A5 hard cover notebook, 200 ruled pages, elastic band. 480 BDT. Cash on Delivery."
+    }
+  },
+  {
+    "id": "PRD-1003",
+    "slug": "wireless-earbuds",
+    "name": "Wireless Earbuds with Charging Case",
+    "categoryId": "CAT-002",
+    "brand": "SoundLine",
+    "sku": "SL-EAR-1003",
+    "description": "True wireless earbuds with a pocket charging case. Touch controls, clear calls and about 5 hours of play time per charge. Case adds two more charges.",
+    "specifications": {
+      "Battery": "5 hours earbuds, 10 hours case",
+      "Charging": "USB-C",
+      "Bluetooth": "5.3",
+      "Water resistance": "IPX4"
+    },
+    "images": ["images/products/wireless-earbuds.jpg"],
+    "price": 3200,
+    "salePrice": 2450,
+    "variants": [
+      { "id": "VAR-1003-BLK", "label": "Black", "priceDelta": 0, "stockStatus": "in_stock" },
+      { "id": "VAR-1003-WHT", "label": "White", "priceDelta": 0, "stockStatus": "in_stock" }
+    ],
+    "stockStatus": "in_stock",
+    "stockQty": 25,
+    "featured": true,
+    "popularity": 97,
+    "createdAt": "2026-12-01",
+    "status": "published",
+    "seo": {
+      "title": "Wireless Earbuds with Charging Case — Bluetooth 5.3 | BigSell TrustMart",
+      "description": "True wireless earbuds, 5 hours play time, USB-C case. 2,450 BDT. Cash on Delivery."
+    }
+  },
+  {
+    "id": "PRD-1004",
+    "slug": "usb-c-fast-charger-30w",
+    "name": "USB-C Fast Charger 30W",
+    "categoryId": "CAT-002",
+    "brand": "SoundLine",
+    "sku": "SL-CHG-1004",
+    "description": "Compact 30W USB-C wall charger for phones and tablets. Charge a modern phone to about 50 percent in half an hour. Cable included.",
+    "specifications": {
+      "Power": "30 W",
+      "Ports": "1 x USB-C",
+      "Input": "100-240 V",
+      "Cable": "1 m USB-C included"
+    },
+    "images": ["images/products/usb-c-charger.jpg"],
+    "price": 1150,
+    "salePrice": 950,
+    "variants": [],
+    "stockStatus": "in_stock",
+    "stockQty": 40,
+    "featured": false,
+    "popularity": 70,
+    "createdAt": "2026-11-20",
+    "status": "published",
+    "seo": {
+      "title": "USB-C Fast Charger 30W — Phone & Tablet | BigSell TrustMart",
+      "description": "30W USB-C charger with 1 m cable. 950 BDT. Cash on Delivery."
+    }
+  },
+  {
+    "id": "PRD-1005",
+    "slug": "premium-green-tea",
+    "name": "Premium Green Tea",
+    "categoryId": "CAT-003",
+    "brand": "Sylhet Leaf",
+    "sku": "SYL-TEA-1005",
+    "description": "Light, grassy green tea from Sylhet gardens. Loose leaf, hand picked, with a clean finish. Use water just below boiling to keep it smooth.",
+    "specifications": {
+      "Type": "Loose leaf green tea",
+      "Origin": "Sylhet, Bangladesh",
+      "Store": "Cool, dry place, closed pack",
+      "Brew": "2-3 min, water at 80 C"
+    },
+    "images": ["images/products/premium-green-tea.jpg"],
+    "price": 450,
+    "salePrice": 399,
+    "variants": [
+      { "id": "VAR-1005-250", "label": "250 g", "priceDelta": 0, "stockStatus": "in_stock" },
+      { "id": "VAR-1005-500", "label": "500 g", "priceDelta": 350, "stockStatus": "in_stock" },
+      { "id": "VAR-1005-1000", "label": "1 kg", "priceDelta": 780, "stockStatus": "out_of_stock" }
+    ],
+    "stockStatus": "in_stock",
+    "stockQty": 80,
+    "featured": true,
+    "popularity": 88,
+    "createdAt": "2026-11-05",
+    "status": "published",
+    "seo": {
+      "title": "Premium Green Tea — Sylhet Loose Leaf | BigSell TrustMart",
+      "description": "Loose leaf green tea from Sylhet, 250 g from 399 BDT. Cash on Delivery."
+    }
+  },
+  {
+    "id": "PRD-1006",
+    "slug": "dark-roast-coffee-500g",
+    "name": "Dark Roast Coffee 500g",
+    "categoryId": "CAT-003",
+    "brand": "Sylhet Leaf",
+    "sku": "SYL-COF-1006",
+    "description": "Full-bodied dark roast ground coffee with notes of cocoa. Suits a moka pot, French press or filter. Packed in a resealable bag.",
+    "specifications": {
+      "Type": "Ground coffee",
+      "Roast": "Dark",
+      "Weight": "500 g",
+      "Pack": "Resealable bag"
+    },
+    "images": ["images/products/dark-roast-coffee.jpg"],
+    "price": 780,
+    "salePrice": null,
+    "variants": [],
+    "stockStatus": "out_of_stock",
+    "stockQty": 0,
+    "featured": false,
+    "popularity": 64,
+    "createdAt": "2026-10-28",
+    "status": "published",
+    "seo": {
+      "title": "Dark Roast Coffee 500g — Ground Coffee | BigSell TrustMart",
+      "description": "Dark roast ground coffee, 500 g. 780 BDT. Cash on Delivery."
+    }
+  },
+  {
+    "id": "PRD-1007",
+    "slug": "canvas-tote-bag",
+    "name": "Canvas Tote Bag",
+    "categoryId": "CAT-004",
+    "brand": "TrustMart Basics",
+    "sku": "STM-BAG-1007",
+    "description": "Strong cotton canvas tote with long handles that fit over the shoulder. Holds books, groceries or a laptop. An inner pocket keeps small things in place.",
+    "specifications": {
+      "Material": "12 oz cotton canvas",
+      "Size": "38 x 40 cm",
+      "Handles": "Shoulder length",
+      "Pocket": "One inner pocket"
+    },
+    "images": ["images/products/canvas-tote-bag.jpg"],
+    "price": 650,
+    "salePrice": 520,
+    "variants": [],
+    "stockStatus": "in_stock",
+    "stockQty": 35,
+    "featured": true,
+    "popularity": 80,
+    "createdAt": "2026-12-04",
+    "status": "published",
+    "seo": {
+      "title": "Canvas Tote Bag — Cotton Shoulder Bag | BigSell TrustMart",
+      "description": "12 oz cotton canvas tote bag with inner pocket. 520 BDT. Cash on Delivery."
+    }
+  },
+  {
+    "id": "PRD-1008",
+    "slug": "steel-water-bottle-750ml",
+    "name": "Insulated Steel Bottle 750ml",
+    "categoryId": "CAT-004",
+    "brand": "SteelDay",
+    "sku": "SD-BTL-1008",
+    "description": "Double-wall steel bottle that keeps water cold for up to 24 hours or hot for 12. Leak-proof lid and a powder-coated body that does not slip.",
+    "specifications": {
+      "Capacity": "750 ml",
+      "Material": "Stainless steel, double wall",
+      "Keeps cold": "Up to 24 hours",
+      "Lid": "Leak-proof screw lid"
+    },
+    "images": ["images/products/steel-bottle.jpg"],
+    "price": 1250,
+    "salePrice": 1090,
+    "variants": [
+      { "id": "VAR-1008-STL", "label": "Steel", "priceDelta": 0, "stockStatus": "in_stock" },
+      { "id": "VAR-1008-BLK", "label": "Black", "priceDelta": 0, "stockStatus": "out_of_stock" }
+    ],
+    "stockStatus": "in_stock",
+    "stockQty": 30,
+    "featured": false,
+    "popularity": 72,
+    "createdAt": "2026-11-16",
+    "status": "published",
+    "seo": {
+      "title": "Insulated Steel Bottle 750ml — Hot & Cold | BigSell TrustMart",
+      "description": "Double-wall steel bottle, 750 ml, keeps cold 24 hours. 1,090 BDT. Cash on Delivery."
+    }
+  },
+  {
+    "id": "PRD-1009",
+    "slug": "cotton-tshirt",
+    "name": "Cotton T-Shirt",
+    "categoryId": "CAT-005",
+    "brand": "Dhaka Cotton",
+    "sku": "DC-TSH-1009",
+    "description": "Soft 100 percent cotton t-shirt with a regular fit and a round neck. Light enough for Dhaka heat and strong enough for daily wear.",
+    "specifications": {
+      "Material": "100% cotton, 180 gsm",
+      "Fit": "Regular",
+      "Neck": "Round neck",
+      "Care": "Machine wash cold"
+    },
+    "images": ["images/products/cotton-tshirt.jpg"],
+    "price": 690,
+    "salePrice": 590,
+    "variants": [
+      { "id": "VAR-1009-S", "label": "S", "priceDelta": 0, "stockStatus": "in_stock" },
+      { "id": "VAR-1009-M", "label": "M", "priceDelta": 0, "stockStatus": "in_stock" },
+      { "id": "VAR-1009-L", "label": "L", "priceDelta": 0, "stockStatus": "in_stock" },
+      { "id": "VAR-1009-XL", "label": "XL", "priceDelta": 30, "stockStatus": "in_stock" }
+    ],
+    "stockStatus": "in_stock",
+    "stockQty": 55,
+    "featured": true,
+    "popularity": 85,
+    "createdAt": "2026-12-08",
+    "status": "published",
+    "seo": {
+      "title": "Cotton T-Shirt — 100% Cotton, Regular Fit | BigSell TrustMart",
+      "description": "100% cotton t-shirt, sizes S to XL, from 590 BDT. Cash on Delivery."
+    }
+  },
+  {
+    "id": "PRD-1010",
+    "slug": "cotton-bath-towel-pair",
+    "name": "Cotton Bath Towel (Pack of 2)",
+    "categoryId": "CAT-005",
+    "brand": "Dhaka Cotton",
+    "sku": "DC-TWL-1010",
+    "description": "Two soft cotton bath towels with a dobby border. Thick, absorbent and quick to dry. Colours stay after repeated washing.",
+    "specifications": {
+      "Material": "100% cotton, 500 gsm",
+      "Size": "70 x 140 cm each",
+      "Pack": "2 towels",
+      "Care": "Machine wash, do not bleach"
+    },
+    "images": ["images/products/cotton-bath-towel.jpg"],
+    "price": 1450,
+    "salePrice": null,
+    "variants": [],
+    "stockStatus": "in_stock",
+    "stockQty": 20,
+    "featured": false,
+    "popularity": 58,
+    "createdAt": "2026-11-25",
+    "status": "published",
+    "seo": {
+      "title": "Cotton Bath Towel (Pack of 2) — 500 gsm | BigSell TrustMart",
+      "description": "Two 100% cotton bath towels, 500 gsm, 70 x 140 cm. 1,450 BDT. Cash on Delivery."
+    }
+  }
+]

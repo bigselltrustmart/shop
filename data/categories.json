@@ -1,0 +1,72 @@
+[
+  {
+    "id": "CAT-001",
+    "slug": "stationery",
+    "name": "Stationery",
+    "description": "Pens, notebooks and everyday paper goods for school, office and home.",
+    "image": "",
+    "parentId": null,
+    "displayOrder": 1,
+    "status": "published",
+    "seo": {
+      "title": "Stationery — Pens, Notebooks & Paper Goods | BigSell TrustMart",
+      "description": "Buy pens, notebooks and stationery in Bangladesh. Cash on Delivery."
+    }
+  },
+  {
+    "id": "CAT-002",
+    "slug": "electronics",
+    "name": "Electronics",
+    "description": "Small electronics and daily-use gadgets with warranty information.",
+    "image": "",
+    "parentId": null,
+    "displayOrder": 2,
+    "status": "published",
+    "seo": {
+      "title": "Electronics — Earbuds, Chargers & Gadgets | BigSell TrustMart",
+      "description": "Shop earbuds, chargers and gadgets in Bangladesh. Cash on Delivery."
+    }
+  },
+  {
+    "id": "CAT-003",
+    "slug": "tea-or-coffee",
+    "name": "Tea or Coffee",
+    "description": "Loose leaf tea, ground coffee and brews for the daily cup.",
+    "image": "",
+    "parentId": null,
+    "displayOrder": 3,
+    "status": "published",
+    "seo": {
+      "title": "Tea & Coffee — Loose Leaf Tea, Ground Coffee | BigSell TrustMart",
+      "description": "Buy green tea and dark roast coffee in Bangladesh. Cash on Delivery."
+    }
+  },
+  {
+    "id": "CAT-004",
+    "slug": "accessories",
+    "name": "Accessories",
+    "description": "Bags, bottles and useful add-ons for every day.",
+    "image": "",
+    "parentId": null,
+    "displayOrder": 4,
+    "status": "published",
+    "seo": {
+      "title": "Accessories — Bags, Bottles & More | BigSell TrustMart",
+      "description": "Shop bags, bottles and accessories in Bangladesh. Cash on Delivery."
+    }
+  },
+  {
+    "id": "CAT-005",
+    "slug": "cotton",
+    "name": "Cotton",
+    "description": "Soft cotton clothing and home textiles made for Bangladeshi weather.",
+    "image": "",
+    "parentId": null,
+    "displayOrder": 5,
+    "status": "published",
+    "seo": {
+      "title": "Cotton — T-Shirts & Home Textiles | BigSell TrustMart",
+      "description": "Buy cotton t-shirts and towels in Bangladesh. Cash on Delivery."
+    }
+  }
+]
