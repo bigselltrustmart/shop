@@ -9,7 +9,10 @@
       ;(function () {
         var l = window.location
         var base = '/shop'
-        var rest = l.pathname.indexOf(base) === 0 ? l.pathname.slice(base.length) : l.pathname
+        var rest = (l.pathname.indexOf(base) === 0 ? l.pathname.slice(base.length) : l.pathname).replace(
+          /^\//,
+          ''
+        )
         var query = l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : ''
         l.replace(
           l.protocol +
