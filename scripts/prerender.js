@@ -176,6 +176,34 @@ for (const page of staticPages) {
   urls.push({ loc: url, priority: page.priority })
 }
 
+// Client-only screens get their own folder with a copy of the app shell, so a
+// direct visit and a reload work without the 404 fallback. GitHub Pages sends
+// /shop/cart to /shop/cart/ when that folder exists. These pages are private
+// or short-lived, so they stay out of the sitemap.
+const clientRoutes = [
+  'cart',
+  'checkout',
+  'search',
+  'track-order',
+  'account',
+  'orders',
+  'admin',
+  'admin/login',
+  'admin/dashboard',
+  'admin/orders',
+  'admin/invoices',
+  'admin/customers',
+  'admin/products',
+  'admin/images',
+  'admin/categories',
+  'admin/settings',
+]
+for (const route of clientRoutes) {
+  const routeDir = path.join(dist, route)
+  fs.mkdirSync(routeDir, { recursive: true })
+  fs.writeFileSync(path.join(routeDir, 'index.html'), template)
+}
+
 for (const policy of settings.policies) {
   const url = `${SITE_URL}/policies/${policy.slug}/`
   writePage(
