@@ -72,7 +72,7 @@ function orderFingerprint_(phone, lines) {
 function recentOrderCount_(phone) {
   var cutoff = new Date().getTime() - 60 * 60 * 1000
   return filterRows_('Orders', function (row) {
-    if (String(row.customerPhone) !== phone) return false
+    if (phoneText_(row.customerPhone) !== phone) return false
     var time = new Date(row.createdAt).getTime()
     return isFinite(time) && time >= cutoff
   }).length
@@ -160,7 +160,7 @@ function persistOrder_(customer, note, idempotencyKey, fingerprint, priced) {
 
 function upsertCustomer_(customer, now) {
   var existing = findRow_('Customers', function (row) {
-    return String(row.phone) === customer.phone
+    return phoneText_(row.phone) === customer.phone
   })
   if (existing) {
     updateRecord_('Customers', existing._row, {
@@ -215,7 +215,7 @@ function invoiceUrl_(order) {
     '?action=invoice&orderId=' +
     encodeURIComponent(order.orderId) +
     '&phone=' +
-    encodeURIComponent(order.customerPhone)
+    encodeURIComponent(phoneText_(order.customerPhone))
   )
 }
 

@@ -13,7 +13,7 @@ function trackOrder_(orderId, phone) {
   var order = findRow_('Orders', function (row) {
     return String(row.orderId).toUpperCase() === id.toUpperCase()
   })
-  if (!order || String(order.customerPhone) !== mobile) {
+  if (!order || phoneText_(order.customerPhone) !== mobile) {
     throw validationError_('We found no order with that ID and phone number.')
   }
 

@@ -107,7 +107,7 @@ function buildInvoiceHtml_(order, items, options) {
     '</div></div><div><strong>Delivery to</strong><div>' +
     escapeHtml_(order.customerName) +
     '</div><div class="muted">' +
-    escapeHtml_(order.customerPhone) +
+    escapeHtml_(phoneText_(order.customerPhone)) +
     '</div><div class="muted">' +
     escapeHtml_(order.address) +
     ', ' +
@@ -144,7 +144,7 @@ function serveInvoice_(params) {
   var order = findRow_('Orders', function (row) {
     return String(row.orderId).toUpperCase() === orderId.toUpperCase()
   })
-  if (!order || String(order.customerPhone) !== phone) {
+  if (!order || phoneText_(order.customerPhone) !== phone) {
     return HtmlService.createHtmlOutput('<p>We found no invoice for that order ID and phone number.</p>').setTitle(
       'Invoice not found'
     )

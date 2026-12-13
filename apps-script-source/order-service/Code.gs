@@ -79,6 +79,16 @@ function escapeHtml_(value) {
     .replace(/'/g, '&#39;')
 }
 
+/**
+ * A phone number must stay a string. Sheets turns "01712345678" into the
+ * number 1712345678 and drops the leading zero. This puts the zero back.
+ */
+function phoneText_(value) {
+  var digits = String(value === null || value === undefined ? '' : value).replace(/\D/g, '')
+  if (digits.length === 10 && digits.charAt(0) === '1') digits = '0' + digits
+  return digits
+}
+
 function prop_(key, fallback) {
   var value = PropertiesService.getScriptProperties().getProperty(key)
   if (value === null || value === '') return fallback === undefined ? '' : fallback
@@ -118,6 +128,12 @@ var SHEET_SCHEMA = {
   Sessions: ['tokenHash', 'adminRef', 'createdAt', 'expiresAt', 'revokedAt']
 }
 
+/** Columns that must stay text. Sheets would turn the phone into a number. */
+var TEXT_COLUMNS = {
+  Orders: ['customerPhone'],
+  Customers: ['phone'],
+}
+
 function getSpreadsheet_() {
   var id = prop_('SPREADSHEET_ID', '')
   if (id) return SpreadsheetApp.openById(id)
@@ -136,6 +152,11 @@ function ensureSheets_() {
       sheet.getRange(1, 1, 1, SHEET_SCHEMA[name].length).setFontWeight('bold')
       sheet.setFrozenRows(1)
     }
+    ;(TEXT_COLUMNS[name] || []).forEach(function (header) {
+      var column = SHEET_SCHEMA[name].indexOf(header) + 1
+      var rows = sheet.getMaxRows()
+      if (column > 0 && rows > 1) sheet.getRange(2, column, rows - 1, 1).setNumberFormat('@')
+    })
   })
   return spreadsheet
 }
@@ -479,7 +500,7 @@ function orderFingerprint_(phone, lines) {
 function recentOrderCount_(phone) {
   var cutoff = new Date().getTime() - 60 * 60 * 1000
   return filterRows_('Orders', function (row) {
-    if (String(row.customerPhone) !== phone) return false
+    if (phoneText_(row.customerPhone) !== phone) return false
     var time = new Date(row.createdAt).getTime()
     return isFinite(time) && time >= cutoff
   }).length
@@ -567,7 +588,7 @@ function persistOrder_(customer, note, idempotencyKey, fingerprint, priced) {
 
 function upsertCustomer_(customer, now) {
   var existing = findRow_('Customers', function (row) {
-    return String(row.phone) === customer.phone
+    return phoneText_(row.phone) === customer.phone
   })
   if (existing) {
     updateRecord_('Customers', existing._row, {
@@ -622,7 +643,7 @@ function invoiceUrl_(order) {
     '?action=invoice&orderId=' +
     encodeURIComponent(order.orderId) +
     '&phone=' +
-    encodeURIComponent(order.customerPhone)
+    encodeURIComponent(phoneText_(order.customerPhone))
   )
 }
 
@@ -702,7 +723,7 @@ function trackOrder_(orderId, phone) {
   var order = findRow_('Orders', function (row) {
     return String(row.orderId).toUpperCase() === id.toUpperCase()
   })
-  if (!order || String(order.customerPhone) !== mobile) {
+  if (!order || phoneText_(order.customerPhone) !== mobile) {
     throw validationError_('We found no order with that ID and phone number.')
   }
 
@@ -858,7 +879,7 @@ function buildInvoiceHtml_(order, items, options) {
     '</div></div><div><strong>Delivery to</strong><div>' +
     escapeHtml_(order.customerName) +
     '</div><div class="muted">' +
-    escapeHtml_(order.customerPhone) +
+    escapeHtml_(phoneText_(order.customerPhone)) +
     '</div><div class="muted">' +
     escapeHtml_(order.address) +
     ', ' +
@@ -895,7 +916,7 @@ function serveInvoice_(params) {
   var order = findRow_('Orders', function (row) {
     return String(row.orderId).toUpperCase() === orderId.toUpperCase()
   })
-  if (!order || String(order.customerPhone) !== phone) {
+  if (!order || phoneText_(order.customerPhone) !== phone) {
     return HtmlService.createHtmlOutput('<p>We found no invoice for that order ID and phone number.</p>').setTitle(
       'Invoice not found'
     )
@@ -1040,7 +1061,7 @@ function retryPendingInvoices_() {
 function buildNotification_(order, channel) {
   var storeName = prop_('STORE_NAME', 'BigSell TrustMart')
   var trackUrl = webAppUrl_() + '?action=track&orderId=' + encodeURIComponent(order.orderId) +
-    '&phone=' + encodeURIComponent(order.customerPhone)
+    '&phone=' + encodeURIComponent(phoneText_(order.customerPhone))
   var items = invoiceItems_(order.orderId)
   var itemRows = items
     .map(function (item) {
@@ -1073,7 +1094,7 @@ function buildNotification_(order, channel) {
     '<p>' +
     escapeHtml_(order.customerName) +
     ' · ' +
-    escapeHtml_(order.customerPhone) +
+    escapeHtml_(phoneText_(order.customerPhone)) +
     '<br>' +
     escapeHtml_(order.address) +
     ', ' +
@@ -1274,7 +1295,7 @@ function listOrders_(payload) {
       if (!search) return true
       return (
         String(order.orderId).toLowerCase().indexOf(search) !== -1 ||
-        String(order.customerPhone).indexOf(search) !== -1 ||
+        phoneText_(order.customerPhone).indexOf(search) !== -1 ||
         String(order.customerName).toLowerCase().indexOf(search) !== -1
       )
     })
@@ -1288,7 +1309,7 @@ function listOrders_(payload) {
         invoiceNo: order.invoiceNo,
         createdAt: order.createdAt,
         customerName: order.customerName,
-        customerPhone: order.customerPhone,
+        customerPhone: phoneText_(order.customerPhone),
         district: order.district,
         division: order.division,
         itemCount: Number(order.itemCount),
@@ -1308,7 +1329,7 @@ function listCustomers_(payload) {
       if (!search) return true
       return (
         String(row.name).toLowerCase().indexOf(search) !== -1 ||
-        String(row.phone).indexOf(search) !== -1 ||
+        phoneText_(row.phone).indexOf(search) !== -1 ||
         String(row.district).toLowerCase().indexOf(search) !== -1
       )
     })
@@ -1320,7 +1341,7 @@ function listCustomers_(payload) {
       return {
         customerId: row.customerId,
         name: row.name,
-        phone: row.phone,
+        phone: phoneText_(row.phone),
         email: row.email,
         division: row.division,
         district: row.district,
@@ -1357,7 +1378,7 @@ function adminOrderDetail_(orderId) {
       paymentMethod: order.paymentMethod,
       customerId: order.customerId,
       customerName: order.customerName,
-      customerPhone: order.customerPhone,
+      customerPhone: phoneText_(order.customerPhone),
       customerEmail: order.customerEmail,
       division: order.division,
       district: order.district,

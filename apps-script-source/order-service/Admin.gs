@@ -147,7 +147,7 @@ function listOrders_(payload) {
       if (!search) return true
       return (
         String(order.orderId).toLowerCase().indexOf(search) !== -1 ||
-        String(order.customerPhone).indexOf(search) !== -1 ||
+        phoneText_(order.customerPhone).indexOf(search) !== -1 ||
         String(order.customerName).toLowerCase().indexOf(search) !== -1
       )
     })
@@ -161,7 +161,7 @@ function listOrders_(payload) {
         invoiceNo: order.invoiceNo,
         createdAt: order.createdAt,
         customerName: order.customerName,
-        customerPhone: order.customerPhone,
+        customerPhone: phoneText_(order.customerPhone),
         district: order.district,
         division: order.division,
         itemCount: Number(order.itemCount),
@@ -181,7 +181,7 @@ function listCustomers_(payload) {
       if (!search) return true
       return (
         String(row.name).toLowerCase().indexOf(search) !== -1 ||
-        String(row.phone).indexOf(search) !== -1 ||
+        phoneText_(row.phone).indexOf(search) !== -1 ||
         String(row.district).toLowerCase().indexOf(search) !== -1
       )
     })
@@ -193,7 +193,7 @@ function listCustomers_(payload) {
       return {
         customerId: row.customerId,
         name: row.name,
-        phone: row.phone,
+        phone: phoneText_(row.phone),
         email: row.email,
         division: row.division,
         district: row.district,
@@ -230,7 +230,7 @@ function adminOrderDetail_(orderId) {
       paymentMethod: order.paymentMethod,
       customerId: order.customerId,
       customerName: order.customerName,
-      customerPhone: order.customerPhone,
+      customerPhone: phoneText_(order.customerPhone),
       customerEmail: order.customerEmail,
       division: order.division,
       district: order.district,

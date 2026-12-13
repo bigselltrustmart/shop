@@ -72,6 +72,16 @@ function escapeHtml_(value) {
     .replace(/'/g, '&#39;')
 }
 
+/**
+ * A phone number must stay a string. Sheets turns "01712345678" into the
+ * number 1712345678 and drops the leading zero. This puts the zero back.
+ */
+function phoneText_(value) {
+  var digits = String(value === null || value === undefined ? '' : value).replace(/\D/g, '')
+  if (digits.length === 10 && digits.charAt(0) === '1') digits = '0' + digits
+  return digits
+}
+
 function prop_(key, fallback) {
   var value = PropertiesService.getScriptProperties().getProperty(key)
   if (value === null || value === '') return fallback === undefined ? '' : fallback

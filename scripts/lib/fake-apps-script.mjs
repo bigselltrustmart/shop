@@ -28,6 +28,9 @@ export class FakeSheet {
   getLastRow() {
     return this.data.length
   }
+  getMaxRows() {
+    return Math.max(this.data.length, 1000)
+  }
   appendRow(row) {
     this.data.push(row.slice())
   }
@@ -60,6 +63,9 @@ export class FakeSheet {
         return this
       },
       setBackground() {
+        return this
+      },
+      setNumberFormat() {
         return this
       },
     }

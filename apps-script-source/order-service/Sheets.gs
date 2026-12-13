@@ -24,6 +24,12 @@ var SHEET_SCHEMA = {
   Sessions: ['tokenHash', 'adminRef', 'createdAt', 'expiresAt', 'revokedAt']
 }
 
+/** Columns that must stay text. Sheets would turn the phone into a number. */
+var TEXT_COLUMNS = {
+  Orders: ['customerPhone'],
+  Customers: ['phone'],
+}
+
 function getSpreadsheet_() {
   var id = prop_('SPREADSHEET_ID', '')
   if (id) return SpreadsheetApp.openById(id)
@@ -42,6 +48,11 @@ function ensureSheets_() {
       sheet.getRange(1, 1, 1, SHEET_SCHEMA[name].length).setFontWeight('bold')
       sheet.setFrozenRows(1)
     }
+    ;(TEXT_COLUMNS[name] || []).forEach(function (header) {
+      var column = SHEET_SCHEMA[name].indexOf(header) + 1
+      var rows = sheet.getMaxRows()
+      if (column > 0 && rows > 1) sheet.getRange(2, column, rows - 1, 1).setNumberFormat('@')
+    })
   })
   return spreadsheet
 }

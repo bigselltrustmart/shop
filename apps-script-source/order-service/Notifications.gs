@@ -133,7 +133,7 @@ function retryPendingInvoices_() {
 function buildNotification_(order, channel) {
   var storeName = prop_('STORE_NAME', 'BigSell TrustMart')
   var trackUrl = webAppUrl_() + '?action=track&orderId=' + encodeURIComponent(order.orderId) +
-    '&phone=' + encodeURIComponent(order.customerPhone)
+    '&phone=' + encodeURIComponent(phoneText_(order.customerPhone))
   var items = invoiceItems_(order.orderId)
   var itemRows = items
     .map(function (item) {
@@ -166,7 +166,7 @@ function buildNotification_(order, channel) {
     '<p>' +
     escapeHtml_(order.customerName) +
     ' · ' +
-    escapeHtml_(order.customerPhone) +
+    escapeHtml_(phoneText_(order.customerPhone)) +
     '<br>' +
     escapeHtml_(order.address) +
     ', ' +
