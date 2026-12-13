@@ -1,0 +1,17 @@
+{
+  "name": "bigsell-trustmart-content-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local-only image and product content manager for BigSell TrustMart.",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.0.1",
+    "sharp": "^0.34.2"
+  }
+}
