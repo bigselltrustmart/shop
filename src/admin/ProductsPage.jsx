@@ -203,7 +203,7 @@ export default function ProductsPage() {
 
   function choose(id) {
     setSelected(id)
-    setSlugTouched(id === 'new')
+    setSlugTouched(id !== 'new')
     const product = state.products.find((item) => item.id === id)
     setForm(product ? toForm(product) : { ...EMPTY, categoryId: state.categories[0]?.id || '' })
     setSave({ busy: false, message: '', ok: false })

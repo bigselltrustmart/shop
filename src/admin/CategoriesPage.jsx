@@ -83,7 +83,7 @@ export default function CategoriesPage() {
 
   function choose(id) {
     setSelected(id)
-    setSlugTouched(id === 'new')
+    setSlugTouched(id !== 'new')
     const category = state.categories.find((item) => item.id === id)
     const maxOrder = state.categories.reduce((max, item) => Math.max(max, Number(item.displayOrder) || 0), 0)
     setForm(category ? toForm(category) : { ...EMPTY, displayOrder: maxOrder + 1 })
