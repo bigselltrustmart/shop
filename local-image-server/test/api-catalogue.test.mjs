@@ -86,7 +86,8 @@ test('add product makes the next id and saves a draft without an image', async (
     const response = await fetch(`${server.base}/api/products`, json('POST', { product: draft }))
     const body = await response.json()
     assert.equal(response.status, 201, JSON.stringify(body))
-    assert.equal(body.product.id, 'PRD-1011')
+    const maxNumber = Math.max(...products.map((item) => Number(String(item.id).match(/(\d+)$/)[1])))
+    assert.equal(body.product.id, `PRD-${maxNumber + 1}`)
     assert.deepEqual(body.product.images, [])
     assert.equal(body.product.seo.title, 'Bamboo Toothbrush — BigSell TrustMart')
     const saved = store.get('data/products.json').json
