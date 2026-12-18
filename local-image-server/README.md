@@ -41,8 +41,10 @@ Every route except `/api/health` needs the `X-Admin-Key` header (the
 | `GET /api/health` | Server and GitHub target |
 | `GET /api/catalogue/products` | Products JSON with its GitHub sha |
 | `GET /api/catalogue/categories` / `settings` | Same for other data |
-| `PUT /api/catalogue/:file` | Save JSON. Body `{content, sha, message}`. Products are validated first. |
+| `PUT /api/catalogue/:file` | Save JSON. Body `{content, sha, message}`. Products and categories are validated first. A category in use by a product cannot be removed. |
 | `PUT /api/products/:id` | Save one product. Body `{product, sha}` |
+| `POST /api/products` | Add a product. Body `{product}`. The server gives it the next `PRD-` id. |
+| `DELETE /api/products/:id` | Delete a product and its image files when no other product uses them. |
 | `POST /api/products/:id/images` | Multipart `images` (1 to 8 files). Makes WebP files, uploads them, then adds the paths to the product. |
 | `DELETE /api/products/:id/images` | Body `{path}`. Removes the reference, then deletes the file if no other product uses it. |
 

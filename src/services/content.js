@@ -109,6 +109,21 @@ export function updateProduct(product, sha) {
   })
 }
 
+/** Add a product. The server makes the id and writes data/products.json. */
+export function createProduct(product) {
+  return contentFetch('/api/products', {
+    method: 'POST',
+    body: JSON.stringify({ product }),
+  })
+}
+
+/** Delete a product and its image files when no other product uses them. */
+export function deleteProduct(productId) {
+  return contentFetch(`/api/products/${encodeURIComponent(productId)}`, {
+    method: 'DELETE',
+  })
+}
+
 export function deleteProductImage(productId, imagePath) {
   return contentFetch(`/api/products/${encodeURIComponent(productId)}/images`, {
     method: 'DELETE',

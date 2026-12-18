@@ -36,11 +36,88 @@ function validateProduct(product, products, categories) {
   if (!categories.some((category) => category.id === product.categoryId)) problems.push('Category does not exist.')
   if (!Number.isFinite(Number(product.price)) || Number(product.price) < 0) problems.push('Price must be zero or more.')
   if (product.salePrice != null && Number(product.salePrice) > Number(product.price)) problems.push('Sale price cannot be higher than the price.')
-  if (!Array.isArray(product.images) || product.images.length === 0) problems.push('At least one image is required.')
+  if (!Array.isArray(product.images)) problems.push('Images must be a list.')
+  else if (product.status === 'published' && product.images.length === 0) problems.push('A published product needs at least one image.')
   if (!['in_stock', 'out_of_stock', 'preorder'].includes(product.stockStatus)) problems.push('Stock status is not valid.')
   if (!['draft', 'published', 'archived'].includes(product.status)) problems.push('Publish status is not valid.')
   const clash = products.find((item) => item.id !== product.id && (item.slug === product.slug || (product.sku && item.sku === product.sku)))
   if (clash) problems.push(`Slug or SKU is already used by ${clash.id}.`)
+  return problems
+}
+
+function slugify(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+function nextProductId(products) {
+  const numbers = products.map((item) => Number(String(item.id).match(/(\d+)$/)?.[1] || 0))
+  const next = (numbers.length ? Math.max(...numbers) : 1000) + 1
+  return `PRD-${next}`
+}
+
+function normaliseNewProduct(input, id) {
+  const name = String(input.name || '').trim()
+  const price = Number(input.price)
+  return {
+    id,
+    slug: slugify(input.slug || name),
+    name,
+    categoryId: input.categoryId,
+    brand: String(input.brand || '').trim(),
+    sku: String(input.sku || '').trim(),
+    description: String(input.description || '').trim(),
+    specifications: input.specifications && typeof input.specifications === 'object' ? input.specifications : {},
+    images: Array.isArray(input.images) ? input.images : [],
+    price: Number.isFinite(price) ? price : NaN,
+    salePrice: input.salePrice === '' || input.salePrice == null ? null : Number(input.salePrice),
+    variants: Array.isArray(input.variants) ? input.variants : [],
+    stockStatus: input.stockStatus || 'in_stock',
+    stockQty: Math.max(0, Math.floor(Number(input.stockQty) || 0)),
+    featured: Boolean(input.featured),
+    popularity: Number.isFinite(Number(input.popularity)) ? Number(input.popularity) : 0,
+    createdAt: /^\d{4}-\d{2}-\d{2}$/.test(String(input.createdAt || '')) ? input.createdAt : new Date().toISOString().slice(0, 10),
+    status: input.status || 'draft',
+    seo: {
+      title: String(input.seo?.title || '').trim() || `${name} — BigSell TrustMart`,
+      description: String(input.seo?.description || '').trim() || `Buy ${name} in Bangladesh. Cash on Delivery.`,
+    },
+  }
+}
+
+function validateCategories(categories, products) {
+  const problems = []
+  if (!Array.isArray(categories)) return ['Categories must be a list.']
+  const ids = new Set()
+  const slugs = new Set()
+  for (const category of categories) {
+    if (!category || typeof category !== 'object') {
+      problems.push('One category entry is not valid.')
+      continue
+    }
+    const label = category.name || category.id || '(unknown)'
+    if (!category.id || !/^[A-Za-z0-9_-]+$/.test(String(category.id))) 
+      problems.push(`Category id is missing or not valid on ${label}.`)
+    else if (ids.has(category.id)) problems.push(`Duplicate category id: ${category.id}.`)
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(category.slug || '')) 
+      problems.push(`Category slug must be lowercase words joined by dashes: ${label}.`)
+    else if (slugs.has(category.slug)) problems.push(`Duplicate category slug: ${category.slug}.`)
+    if (!category.name || String(category.name).trim().length < 2) problems.push(`Category name is required: ${label}.`)
+    if (!['draft', 'published', 'archived'].includes(category.status)) problems.push(`Category status is not valid: ${label}.`)
+    if (!Number.isFinite(Number(category.displayOrder))) problems.push(`Display order must be a number: ${label}.`)
+    ids.add(category.id)
+    slugs.add(category.slug)
+  }
+  const missing = new Set()
+  for (const product of products) {
+    if (!ids.has(product.categoryId)) missing.add(product.categoryId)
+  }
+  for (const id of missing) {
+    const count = products.filter((product) => product.categoryId === id).length
+    problems.push(`Category ${id} is used by ${count} product(s). Move or delete those products first.`)
+  }
   return problems
 }
 
@@ -97,6 +174,12 @@ export function createApiRouter({ config, github }) {
         }
       }
 
+      if (key === 'categories') {
+        const products = await github.getJson(config.paths.products)
+        const problems = validateCategories(content, products?.json || [])
+        if (problems.length) return res.status(400).json({ ok: false, message: 'The category data has errors.', problems })
+      }
+
       let written
       try {
         written = await github.putFile(
@@ -112,6 +195,86 @@ export function createApiRouter({ config, github }) {
         throw error
       }
       res.json({ ok: true, file: path, sha: written.sha, commit: written.commit })
+    } catch (error) {
+      next(error)
+    }
+  })
+
+  router.post('/products', async (req, res, next) => {
+    try {
+      const input = req.body?.product
+      if (!input || typeof input !== 'object') return res.status(400).json({ ok: false, message: 'Send the product.' })
+      const categoriesFile = await github.getJson(config.paths.categories)
+      const categories = categoriesFile ? categoriesFile.json : []
+      const file = await github.getJson(config.paths.products)
+      if (!file) return res.status(404).json({ ok: false, message: 'Products file not found on GitHub.' })
+
+      const draft = normaliseNewProduct(input, nextProductId(file.json))
+      const problems = validateProduct(draft, file.json, categories)
+      if (problems.length) return res.status(400).json({ ok: false, message: 'The product data has errors.', problems })
+
+      let created = null
+      const update = await updateJsonFile(
+        github,
+        config.paths.products,
+        `Add product ${draft.name} from the local content server`,
+        (products) => {
+          if (products.some((item) => item.id === draft.id || item.slug === draft.slug)) {
+            throw Object.assign(new Error('The catalogue changed during the save. Try again.'), { status: 409 })
+          }
+          created = draft
+          return [...products, draft]
+        }
+      )
+      res.status(201).json({ ok: true, product: created, sha: update.sha, commit: update.commit })
+    } catch (error) {
+      next(error)
+    }
+  })
+
+  router.delete('/products/:id', async (req, res, next) => {
+    try {
+      const id = safeSegment(req.params.id, 'Product id')
+      const file = await github.getJson(config.paths.products)
+      if (!file) return res.status(404).json({ ok: false, message: 'Products file not found on GitHub.' })
+      const product = file.json.find((item) => item.id === id)
+      if (!product) return res.status(404).json({ ok: false, message: 'Product not found in the catalogue.' })
+
+      const update = await updateJsonFile(
+        github,
+        config.paths.products,
+        `Delete product ${id} from the local content server`,
+        (products) => {
+          if (!products.some((item) => item.id === id)) {
+            throw Object.assign(new Error('Product already removed.'), { status: 404 })
+          }
+          return products.filter((item) => item.id !== id)
+        }
+      )
+
+      // Remove image files that no other product uses. A failed file delete leaves no broken reference.
+      const fresh = await github.getJson(config.paths.products)
+      const deletedImages = []
+      for (const image of product.images || []) {
+        const imagePath = String(image).replace(/^\/+/, '')
+        if (!imagePath.startsWith('images/products/')) continue
+        const stillUsed = fresh.json.some((item) =>
+          (item.images || []).some((path) => String(path).replace(/^\/+/, '') === imagePath)
+        )
+        if (stillUsed) continue
+        const repoPath = `public/${imagePath}`
+        try {
+          const repoFile = await github.getFile(repoPath)
+          if (repoFile) {
+            await github.deleteFile(repoPath, `Delete image of removed product ${id}`, repoFile.sha)
+            deletedImages.push(imagePath)
+          }
+        } catch (error) {
+          req.log?.warn?.({ err: error }, 'image file delete failed')
+        }
+      }
+
+      res.json({ ok: true, id, sha: update.sha, commit: update.commit, deletedImages })
     } catch (error) {
       next(error)
     }

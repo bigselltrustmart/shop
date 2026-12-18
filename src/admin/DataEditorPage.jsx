@@ -110,10 +110,6 @@ function JsonFileEditor({ file, title, description }) {
   )
 }
 
-export function CategoriesPage() {
-  return <JsonFileEditor file="categories" title="Categories" description="Names, slugs, order and publish state for the five categories." />
-}
-
 export function SettingsPage() {
   const [connected, setConnected] = useState(isContentConnected())
 
