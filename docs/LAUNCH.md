@@ -2,8 +2,7 @@
 
 Live site: `https://bigselltrustmart.github.io/shop/`
 
-Code branch: `react-app` in `bigselltrustmart/shop`. The old static site
-stays on `main` until you switch.
+Code branch: `main` in `bigselltrustmart/shop`.
 
 ## 1. Sheet and Apps Script
 
@@ -19,8 +18,8 @@ stays on `main` until you switch.
 | Property | Value |
 | --- | --- |
 | `SPREADSHEET_ID` | the ID from step 2 |
-| `CATALOG_PRODUCTS_URL` | `https://raw.githubusercontent.com/bigselltrustmart/shop/react-app/data/products.json` |
-| `CATALOG_SETTINGS_URL` | `https://raw.githubusercontent.com/bigselltrustmart/shop/react-app/data/settings.json` |
+| `CATALOG_PRODUCTS_URL` | `https://raw.githubusercontent.com/bigselltrustmart/shop/main/data/products.json` |
+| `CATALOG_SETTINGS_URL` | `https://raw.githubusercontent.com/bigselltrustmart/shop/main/data/settings.json` |
 | `ADMIN_EMAIL` | your Gmail address for new order mail |
 | `STORE_NAME` | `BigSell TrustMart` |
 | `STORE_PHONE` | the real shop phone |
@@ -48,13 +47,12 @@ Actions → Variables**, add:
 
 `local-image-server/.env` needs a GitHub fine-grained token with
 **Contents: read and write** on `bigselltrustmart/shop`, and
-`GITHUB_BRANCH=react-app`. Keep this file on your computer only.
+`GITHUB_BRANCH=main`. Keep this file on your computer only.
 
-## 4. Switch the live site
+## 4. Live checks
 
-1. Open a pull request from `react-app` to `main`.
-2. Delete `.github/workflows/static.yml` in the same pull request. It
-   deploys the old site and would fight the new workflow.
-3. Merge. The workflow builds and deploys the new app.
-4. Run the Phase 10 checks: one live order, tracking, invoice, email,
-   deep links, image upload.
+1. Push to `main`. The workflow validates, builds and deploys the new app.
+2. Run the Phase 10 checks: one live order, tracking, invoice, email,
+deep links, image upload.
+3. Make sure `.github/workflows/static.yml` does not exist. It deploys the
+repository root and would fight the new workflow.
