@@ -21,7 +21,8 @@ import InvoicesPage from '../admin/InvoicesPage.jsx'
 import CustomersPage from '../admin/CustomersPage.jsx'
 import AdminProductsPage from '../admin/ProductsPage.jsx'
 import ImagesPage from '../admin/ImagesPage.jsx'
-import { CategoriesPage as AdminCategoriesPage, SettingsPage as AdminSettingsPage } from '../admin/DataEditorPage.jsx'
+import AdminCategoriesPage from '../admin/CategoriesPage.jsx'
+import { SettingsPage as AdminSettingsPage } from '../admin/DataEditorPage.jsx'
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || ''
 
