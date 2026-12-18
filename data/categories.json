@@ -68,19 +68,5 @@
       "title": "Cotton — T-Shirts & Home Textiles | BigSell TrustMart",
       "description": "Buy cotton t-shirts and towels in Bangladesh. Cash on Delivery."
     }
-  },
-  {
-    "id": "CAT-006",
-    "slug": "test-category",
-    "name": "Test Category",
-    "description": "",
-    "image": "",
-    "parentId": null,
-    "displayOrder": 6,
-    "status": "published",
-    "seo": {
-      "title": "Test Category — BigSell TrustMart",
-      "description": "Shop Test Category in Bangladesh. Cash on Delivery."
-    }
   }
 ]
