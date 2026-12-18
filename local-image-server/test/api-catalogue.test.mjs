@@ -159,10 +159,12 @@ test('categories can be added and removed through the catalogue route', async ()
   const server = await startServer(github)
   try {
     const loaded = await (await fetch(`${server.base}/api/catalogue/categories`)).json()
+    const nextNumber = Math.max(...loaded.content.map((item) => Number(String(item.id).match(/(\d+)$/)[1]))) + 1
+    const nextId = `CAT-${String(nextNumber).padStart(3, '0')}`
     const added = [
       ...loaded.content,
       {
-        id: 'CAT-006',
+        id: nextId,
         slug: 'kitchen',
         name: 'Kitchen',
         description: 'Tools for the daily kitchen.',
@@ -178,7 +180,7 @@ test('categories can be added and removed through the catalogue route', async ()
     assert.equal(save.status, 200, JSON.stringify(saved))
     assert.equal(store.get('data/categories.json').json.length, categories.length + 1)
 
-    const removed = added.filter((item) => item.id !== 'CAT-006')
+    const removed = added.filter((item) => item.id !== nextId)
     const del = await fetch(`${server.base}/api/catalogue/categories`, json('PUT', { content: removed, sha: saved.sha, message: 'Test remove' }))
     assert.equal(del.status, 200)
     assert.equal(store.get('data/categories.json').json.length, categories.length)
