@@ -359,6 +359,7 @@ export function createApiRouter({ config, github }) {
         uploaded,
         images: saved.images,
         product: productView(saved),
+        sha: fresh.sha,
         commit: update.commit,
       })
     } catch (error) {
@@ -412,7 +413,7 @@ export function createApiRouter({ config, github }) {
 
       const fresh = await github.getJson(config.paths.products)
       const saved = fresh.json.find((item) => item.id === id)
-      res.json({ ok: true, images: saved ? saved.images : [], fileDeleted, commit: update.commit })
+      res.json({ ok: true, images: saved ? saved.images : [], sha: fresh.sha, fileDeleted, commit: update.commit })
     } catch (error) {
       next(error)
     }

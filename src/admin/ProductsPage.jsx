@@ -70,7 +70,7 @@ function ProductImages({ product, onImages }) {
       const result = await uploadProductImages(product.id, files, (progress) =>
         setUpload((current) => ({ ...current, progress }))
       )
-      onImages(result.images)
+      onImages(result.images, result.sha)
       setFiles([])
       if (inputRef.current) inputRef.current.value = ''
       setUpload({
@@ -89,7 +89,7 @@ function ProductImages({ product, onImages }) {
     setRemoving(path)
     try {
       const result = await deleteProductImage(product.id, path)
-      onImages(result.images)
+      onImages(result.images, result.sha)
       setUpload({ busy: false, progress: 0, message: 'Image removed from the product.', ok: true })
     } catch (error) {
       setUpload({ busy: false, progress: 0, message: error.message, ok: false })
@@ -301,9 +301,10 @@ export default function ProductsPage() {
     }
   }
 
-  function onImages(images) {
+  function onImages(images, sha) {
     setState((prev) => ({
       ...prev,
+      ...(sha ? { sha } : {}),
       products: prev.products.map((item) => (item.id === selected ? { ...item, images } : item)),
     }))
   }

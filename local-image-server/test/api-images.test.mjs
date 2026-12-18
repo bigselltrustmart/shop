@@ -88,6 +88,7 @@ test('upload stores the file under public/ and the JSON path under images/', asy
     const response = await fetch(`${server.base}/api/products/PRD-1001/images`, { method: 'POST', body: form })
     const body = await response.json()
     assert.equal(response.status, 201, JSON.stringify(body))
+    assert.equal(typeof body.sha, 'string', 'upload must return the fresh products file sha')
     assert.equal(body.uploaded.length, 1)
     assert.equal(body.uploaded[0].repoPath, 'public/images/products/gel-pen-set-1.webp')
     assert.ok(
