@@ -204,6 +204,12 @@ for (const route of clientRoutes) {
   fs.writeFileSync(path.join(routeDir, 'index.html'), template)
 }
 
+// Dynamic routes carry an id in the address, so no folder can hold them:
+// /shop/order-success/<id> and /shop/admin/orders/<id>. GitHub Pages answers
+// a missing path with 404.html, so make 404.html the app shell. The React
+// router reads the real address and shows the right page on direct load.
+fs.writeFileSync(path.join(dist, '404.html'), template)
+
 for (const policy of settings.policies) {
   const url = `${SITE_URL}/policies/${policy.slug}/`
   writePage(
