@@ -13,7 +13,9 @@
       "Tip size": "0.7 mm",
       "Refillable": "No"
     },
-    "images": ["images/products/gel-pen-set.jpg"],
+    "images": [
+      "images/products/gel-pen-set.jpg"
+    ],
     "price": 320,
     "salePrice": 260,
     "variants": [],
@@ -42,7 +44,9 @@
       "Paper": "80 gsm",
       "Cover": "Hard cover with elastic band"
     },
-    "images": ["images/products/hard-cover-notebook.jpg"],
+    "images": [
+      "images/products/hard-cover-notebook.jpg"
+    ],
     "price": 480,
     "salePrice": null,
     "variants": [],
@@ -71,12 +75,24 @@
       "Bluetooth": "5.3",
       "Water resistance": "IPX4"
     },
-    "images": ["images/products/wireless-earbuds.jpg"],
+    "images": [
+      "images/products/wireless-earbuds.jpg"
+    ],
     "price": 3200,
     "salePrice": 2450,
     "variants": [
-      { "id": "VAR-1003-BLK", "label": "Black", "priceDelta": 0, "stockStatus": "in_stock" },
-      { "id": "VAR-1003-WHT", "label": "White", "priceDelta": 0, "stockStatus": "in_stock" }
+      {
+        "id": "VAR-1003-BLK",
+        "label": "Black",
+        "priceDelta": 0,
+        "stockStatus": "in_stock"
+      },
+      {
+        "id": "VAR-1003-WHT",
+        "label": "White",
+        "priceDelta": 0,
+        "stockStatus": "in_stock"
+      }
     ],
     "stockStatus": "in_stock",
     "stockQty": 25,
@@ -103,7 +119,9 @@
       "Input": "100-240 V",
       "Cable": "1 m USB-C included"
     },
-    "images": ["images/products/usb-c-charger.jpg"],
+    "images": [
+      "images/products/usb-c-charger.jpg"
+    ],
     "price": 1150,
     "salePrice": 950,
     "variants": [],
@@ -132,13 +150,30 @@
       "Store": "Cool, dry place, closed pack",
       "Brew": "2-3 min, water at 80 C"
     },
-    "images": ["images/products/premium-green-tea.jpg"],
+    "images": [
+      "images/products/premium-green-tea.jpg"
+    ],
     "price": 450,
     "salePrice": 399,
     "variants": [
-      { "id": "VAR-1005-250", "label": "250 g", "priceDelta": 0, "stockStatus": "in_stock" },
-      { "id": "VAR-1005-500", "label": "500 g", "priceDelta": 350, "stockStatus": "in_stock" },
-      { "id": "VAR-1005-1000", "label": "1 kg", "priceDelta": 780, "stockStatus": "out_of_stock" }
+      {
+        "id": "VAR-1005-250",
+        "label": "250 g",
+        "priceDelta": 0,
+        "stockStatus": "in_stock"
+      },
+      {
+        "id": "VAR-1005-500",
+        "label": "500 g",
+        "priceDelta": 350,
+        "stockStatus": "in_stock"
+      },
+      {
+        "id": "VAR-1005-1000",
+        "label": "1 kg",
+        "priceDelta": 780,
+        "stockStatus": "out_of_stock"
+      }
     ],
     "stockStatus": "in_stock",
     "stockQty": 80,
@@ -165,7 +200,9 @@
       "Weight": "500 g",
       "Pack": "Resealable bag"
     },
-    "images": ["images/products/dark-roast-coffee.jpg"],
+    "images": [
+      "images/products/dark-roast-coffee.jpg"
+    ],
     "price": 780,
     "salePrice": null,
     "variants": [],
@@ -194,7 +231,9 @@
       "Handles": "Shoulder length",
       "Pocket": "One inner pocket"
     },
-    "images": ["images/products/canvas-tote-bag.jpg"],
+    "images": [
+      "images/products/canvas-tote-bag.jpg"
+    ],
     "price": 650,
     "salePrice": 520,
     "variants": [],
@@ -223,12 +262,24 @@
       "Keeps cold": "Up to 24 hours",
       "Lid": "Leak-proof screw lid"
     },
-    "images": ["images/products/steel-bottle.jpg"],
+    "images": [
+      "images/products/steel-bottle.jpg"
+    ],
     "price": 1250,
     "salePrice": 1090,
     "variants": [
-      { "id": "VAR-1008-STL", "label": "Steel", "priceDelta": 0, "stockStatus": "in_stock" },
-      { "id": "VAR-1008-BLK", "label": "Black", "priceDelta": 0, "stockStatus": "out_of_stock" }
+      {
+        "id": "VAR-1008-STL",
+        "label": "Steel",
+        "priceDelta": 0,
+        "stockStatus": "in_stock"
+      },
+      {
+        "id": "VAR-1008-BLK",
+        "label": "Black",
+        "priceDelta": 0,
+        "stockStatus": "out_of_stock"
+      }
     ],
     "stockStatus": "in_stock",
     "stockQty": 30,
@@ -255,14 +306,36 @@
       "Neck": "Round neck",
       "Care": "Machine wash cold"
     },
-    "images": ["images/products/cotton-tshirt.jpg"],
+    "images": [
+      "images/products/cotton-tshirt.jpg"
+    ],
     "price": 690,
     "salePrice": 590,
     "variants": [
-      { "id": "VAR-1009-S", "label": "S", "priceDelta": 0, "stockStatus": "in_stock" },
-      { "id": "VAR-1009-M", "label": "M", "priceDelta": 0, "stockStatus": "in_stock" },
-      { "id": "VAR-1009-L", "label": "L", "priceDelta": 0, "stockStatus": "in_stock" },
-      { "id": "VAR-1009-XL", "label": "XL", "priceDelta": 30, "stockStatus": "in_stock" }
+      {
+        "id": "VAR-1009-S",
+        "label": "S",
+        "priceDelta": 0,
+        "stockStatus": "in_stock"
+      },
+      {
+        "id": "VAR-1009-M",
+        "label": "M",
+        "priceDelta": 0,
+        "stockStatus": "in_stock"
+      },
+      {
+        "id": "VAR-1009-L",
+        "label": "L",
+        "priceDelta": 0,
+        "stockStatus": "in_stock"
+      },
+      {
+        "id": "VAR-1009-XL",
+        "label": "XL",
+        "priceDelta": 30,
+        "stockStatus": "in_stock"
+      }
     ],
     "stockStatus": "in_stock",
     "stockQty": 55,
@@ -289,7 +362,9 @@
       "Pack": "2 towels",
       "Care": "Machine wash, do not bleach"
     },
-    "images": ["images/products/cotton-bath-towel.jpg"],
+    "images": [
+      "images/products/cotton-bath-towel.jpg"
+    ],
     "price": 1450,
     "salePrice": null,
     "variants": [],
@@ -302,6 +377,30 @@
     "seo": {
       "title": "Cotton Bath Towel (Pack of 2) — 500 gsm | BigSell TrustMart",
       "description": "Two 100% cotton bath towels, 500 gsm, 70 x 140 cm. 1,450 BDT. Cash on Delivery."
+    }
+  },
+  {
+    "id": "PRD-1011",
+    "slug": "test-product",
+    "name": "Test Product",
+    "categoryId": "CAT-006",
+    "brand": "",
+    "sku": "",
+    "description": "",
+    "specifications": {},
+    "images": [],
+    "price": 100,
+    "salePrice": null,
+    "variants": [],
+    "stockStatus": "in_stock",
+    "stockQty": 0,
+    "featured": false,
+    "popularity": 0,
+    "createdAt": "2026-12-18",
+    "status": "draft",
+    "seo": {
+      "title": "Test Product — BigSell TrustMart",
+      "description": "Buy Test Product in Bangladesh. Cash on Delivery."
     }
   }
 ]
