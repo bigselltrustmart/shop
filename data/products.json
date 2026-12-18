@@ -388,7 +388,9 @@
     "sku": "",
     "description": "",
     "specifications": {},
-    "images": [],
+    "images": [
+      "images/products/test-product-1.webp"
+    ],
     "price": 100,
     "salePrice": null,
     "variants": [],
