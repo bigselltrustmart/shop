@@ -378,31 +378,5 @@
       "title": "Cotton Bath Towel (Pack of 2) — 500 gsm | BigSell TrustMart",
       "description": "Two 100% cotton bath towels, 500 gsm, 70 x 140 cm. 1,450 BDT. Cash on Delivery."
     }
-  },
-  {
-    "id": "PRD-1011",
-    "slug": "order-test-product",
-    "name": "Order Test Product",
-    "categoryId": "CAT-001",
-    "brand": "",
-    "sku": "",
-    "description": "Temporary product for an order service test.",
-    "specifications": {},
-    "images": [
-      "images/products/order-test-product-1.webp"
-    ],
-    "price": 123,
-    "salePrice": null,
-    "variants": [],
-    "stockStatus": "in_stock",
-    "stockQty": 5,
-    "featured": false,
-    "popularity": 0,
-    "createdAt": "2026-12-19",
-    "status": "published",
-    "seo": {
-      "title": "Order Test Product — BigSell TrustMart",
-      "description": "Buy Order Test Product in Bangladesh. Cash on Delivery."
-    }
   }
 ]
