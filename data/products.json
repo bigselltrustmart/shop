@@ -388,7 +388,9 @@
     "sku": "",
     "description": "Temporary product for an order service test.",
     "specifications": {},
-    "images": [],
+    "images": [
+      "images/products/order-test-product-1.webp"
+    ],
     "price": 123,
     "salePrice": null,
     "variants": [],
