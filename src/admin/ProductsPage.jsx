@@ -27,8 +27,22 @@ const EMPTY = {
   stockQty: 0,
   status: 'draft',
   description: '',
+  specs: [],
   seoTitle: '',
   seoDescription: '',
+}
+
+function specsToRows(specifications) {
+  return Object.entries(specifications || {}).map(([key, value]) => ({ key, value: String(value ?? '') }))
+}
+
+function specsToObject(rows) {
+  const result = {}
+  for (const row of rows) {
+    const key = String(row.key || '').trim()
+    if (key) result[key] = String(row.value || '').trim()
+  }
+  return result
 }
 
 function slugify(text) {
@@ -51,6 +65,7 @@ function toForm(product) {
     stockQty: product.stockQty ?? 0,
     status: product.status || 'draft',
     description: product.description || '',
+    specs: specsToRows(product.specifications),
     seoTitle: product.seo?.title || '',
     seoDescription: product.seo?.description || '',
   }
@@ -222,6 +237,21 @@ export default function ProductsPage() {
     setForm((prev) => ({ ...prev, name: value, slug: slugTouched ? prev.slug : slugify(value) }))
   }
 
+  function setSpec(index, field, value) {
+    setForm((prev) => ({
+      ...prev,
+      specs: prev.specs.map((row, i) => (i === index ? { ...row, [field]: value } : row)),
+    }))
+  }
+
+  function addSpec() {
+    setForm((prev) => ({ ...prev, specs: [...prev.specs, { key: '', value: '' }] }))
+  }
+
+  function removeSpec(index) {
+    setForm((prev) => ({ ...prev, specs: prev.specs.filter((_, i) => i !== index) }))
+  }
+
   async function onSave(event) {
     event.preventDefault()
     setSave({ busy: true, message: '', ok: false })
@@ -239,6 +269,7 @@ export default function ProductsPage() {
           stockQty: Number(form.stockQty),
           status: form.status,
           description: form.description.trim(),
+          specifications: specsToObject(form.specs),
           seo: { title: form.seoTitle.trim(), description: form.seoDescription.trim() },
         })
         load()
@@ -263,6 +294,7 @@ export default function ProductsPage() {
         stockQty: Number(form.stockQty),
         status: form.status,
         description: form.description.trim(),
+        specifications: specsToObject(form.specs),
         seo: { ...(current.seo || {}), title: form.seoTitle.trim(), description: form.seoDescription.trim() },
       }
       const result = await updateProduct(next, state.sha)
@@ -479,6 +511,44 @@ export default function ProductsPage() {
                         className="input"
                       />
                     </Field>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <div className="mb-1 flex items-center justify-between gap-2">
+                      <span className="label">Specifications</span>
+                      <Button type="button" variant="outline" size="sm" onClick={addSpec}>
+                        Add specification
+                      </Button>
+                    </div>
+                    <p className="mb-2 text-xs text-black/55">
+                      Shown as a table on the product page. Example: Size / A5, Colour / Black.
+                    </p>
+                    {form.specs.length === 0 ? (
+                      <p className="text-sm text-black/55">No specifications yet.</p>
+                    ) : (
+                      <div className="space-y-2">
+                        {form.specs.map((row, index) => (
+                          <div key={index} className="grid grid-cols-[1fr_1fr_auto] gap-2">
+                            <input
+                              aria-label={`Specification ${index + 1} name`}
+                              placeholder="Name (for example Size)"
+                              value={row.key}
+                              onChange={(e) => setSpec(index, 'key', e.target.value)}
+                              className="input"
+                            />
+                            <input
+                              aria-label={`Specification ${index + 1} value`}
+                              placeholder="Value (for example A5)"
+                              value={row.value}
+                              onChange={(e) => setSpec(index, 'value', e.target.value)}
+                              className="input"
+                            />
+                            <Button type="button" variant="outline" size="sm" onClick={() => removeSpec(index)} className="!text-red-600">
+                              Remove
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                   <Field id="pSeoTitle" label="SEO title" hint="Empty uses the product name.">
                     <input id="pSeoTitle" value={form.seoTitle} onChange={(e) => setForm({ ...form, seoTitle: e.target.value })} className="input" />
