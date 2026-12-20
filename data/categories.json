@@ -58,15 +58,15 @@
   {
     "id": "CAT-005",
     "slug": "cotton",
-    "name": "Cotton",
+    "name": "Thread",
     "description": "Soft cotton clothing and home textiles made for Bangladeshi weather.",
     "image": "",
     "parentId": null,
     "displayOrder": 5,
     "status": "published",
     "seo": {
-      "title": "Cotton — T-Shirts & Home Textiles | BigSell TrustMart",
-      "description": "Buy cotton t-shirts and towels in Bangladesh. Cash on Delivery."
+      "title": "Thread — BigSell TrustMart",
+      "description": "Buy Sewing Threads in Bangladesh. Cash on Delivery."
     }
   }
 ]
