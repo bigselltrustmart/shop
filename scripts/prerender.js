@@ -60,6 +60,11 @@ function buildPage({ title, description, url, image, type, jsonLd, body }) {
   let html = template
   html = html.replace(/<title>[\s\S]*?<\/title>/, '')
   html = html.replace(/<meta\s+name="description"[\s\S]*?\/>/, '')
+  // Drop the shell's home-page SEO tags so each page has only its own.
+  html = html.replace(/<meta\s+name="application-name"[^>]*>/, '')
+  html = html.replace(/<meta\s+property="og:[^"]*"[^>]*>/g, '')
+  html = html.replace(/<link\s+rel="canonical"[^>]*>/, '')
+  html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/, '')
   html = html.replace('</head>', `    ${headTags({ title, description, url, image, type, jsonLd })}\n  </head>`)
   if (body) {
     html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`)
@@ -156,7 +161,20 @@ for (const category of publishedCategories) {
 }
 
 const staticPages = [
-  { route: '', title: `${settings.store.name} — Online Marketplace in Bangladesh`, description: settings.store.tagline, priority: '1.0' },
+  {
+    route: '',
+    title: 'BigSell Trust Mart – বাংলাদেশের নির্ভরযোগ্য অনলাইন শপ',
+    description:
+      'BigSell Trust Mart – Stationery, Electronics, Tea or Coffee, Accessories ও Thread পণ্যের নির্ভরযোগ্য অনলাইন শপ। সাশ্রয়ী দামে কেনাকাটা করুন। Cash on Delivery সুবিধা।',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'BigSell Trust Mart',
+      alternateName: 'BigSell TrustMart',
+      url: `${SITE_URL}/`,
+    },
+    priority: '1.0',
+  },
   { route: 'products', title: `All Products | ${settings.store.name}`, description: 'Browse every product. Cash on Delivery across Bangladesh.', priority: '0.9' },
   { route: 'categories', title: `Categories | ${settings.store.name}`, description: 'Stationery, electronics, tea and coffee, accessories and cotton.', priority: '0.7' },
   { route: 'about', title: `About | ${settings.store.name}`, description: settings.about.body[0], priority: '0.4' },
@@ -171,6 +189,7 @@ for (const page of staticPages) {
       description: page.description,
       url,
       image: settings.home.hero.image,
+      jsonLd: page.jsonLd,
     })
   )
   urls.push({ loc: url, priority: page.priority })
