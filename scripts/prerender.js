@@ -44,7 +44,7 @@ function headTags({ title, description, url, image, type = 'website', jsonLd }) 
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${esc(url)}" />`,
     `<meta property="og:type" content="${esc(type)}" />`,
-    `<meta property="og:site_name" content="${esc(settings.store.name)}" />`,
+    '<meta property="og:site_name" content="BigSell Trust Mart" />',
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
@@ -59,7 +59,7 @@ function headTags({ title, description, url, image, type = 'website', jsonLd }) 
 function buildPage({ title, description, url, image, type, jsonLd, body }) {
   let html = template
   html = html.replace(/<title>[\s\S]*?<\/title>/, '')
-  html = html.replace(/<meta\s+name="description"[\s\S]*?\/>/, '')
+  html = html.replace(/<meta\s+name="description"[^>]*>/, '')
   // Drop the shell's home-page SEO tags so each page has only its own.
   html = html.replace(/<meta\s+property="og:[^"]*"[^>]*>/g, '')
   html = html.replace(/<link\s+rel="canonical"[^>]*>/, '')
