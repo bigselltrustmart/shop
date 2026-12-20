@@ -61,7 +61,6 @@ function buildPage({ title, description, url, image, type, jsonLd, body }) {
   html = html.replace(/<title>[\s\S]*?<\/title>/, '')
   html = html.replace(/<meta\s+name="description"[\s\S]*?\/>/, '')
   // Drop the shell's home-page SEO tags so each page has only its own.
-  html = html.replace(/<meta\s+name="application-name"[^>]*>/, '')
   html = html.replace(/<meta\s+property="og:[^"]*"[^>]*>/g, '')
   html = html.replace(/<link\s+rel="canonical"[^>]*>/, '')
   html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/, '')
