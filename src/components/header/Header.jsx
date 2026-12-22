@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { NAV_LINKS } from '../../constants/index.js'
 import { categories, settings } from '../../services/catalog.js'
 import { useCartCount } from '../../store/cart.js'
+import { assetUrl } from '../../utils/format.js'
 
 function SearchForm({ onDone }) {
   const [value, setValue] = useState('')
@@ -90,10 +91,13 @@ export default function Header() {
           </button>
 
           <Link to="/" className="shrink-0" aria-label="BigSell TrustMart home">
-            <span className="flex items-baseline gap-1 text-lg font-extrabold tracking-tight sm:text-xl">
-              <span className="rounded bg-brand-magenta px-1.5 py-0.5 text-white">BigSell</span>
-              <span className="hidden text-brand-ink sm:inline">TrustMart</span>
-            </span>
+            <img
+              src={assetUrl('logo.svg')}
+              alt="BigSell TrustMart"
+              width="44"
+              height="44"
+              className="h-12 w-12 sm:h-14 sm:w-14"
+            />
           </Link>
 
           <div className="hidden flex-1 md:block">
@@ -174,10 +178,15 @@ export default function Header() {
             className="absolute left-0 top-0 h-full w-[85%] max-w-xs overflow-y-auto bg-white p-4 shadow-lift"
           >
             <div className="mb-4 flex items-center justify-between">
-              <span className="text-lg font-extrabold">
-                <span className="rounded bg-brand-magenta px-1.5 py-0.5 text-white">BigSell</span>{' '}
-                TrustMart
-              </span>
+              <Link to="/" aria-label="BigSell TrustMart home">
+                <img
+                  src={assetUrl('logo.svg')}
+                  alt="BigSell TrustMart"
+                  width="44"
+                  height="44"
+                  className="h-12 w-12"
+                />
+              </Link>
               <button
                 ref={closeRef}
                 type="button"

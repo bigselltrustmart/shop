@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { categories, settings } from '../../services/catalog.js'
+import { assetUrl } from '../../utils/format.js'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -8,9 +9,13 @@ export default function Footer() {
     <footer className="mt-10 border-t border-black/10 bg-brand-yellowLight">
       <div className="page-wrap grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="text-lg font-extrabold">
-            <span className="rounded bg-brand-magenta px-1.5 py-0.5 text-white">BigSell</span> TrustMart
-          </p>
+          <img
+            src={assetUrl('logo.svg')}
+            alt="BigSell TrustMart"
+            width="44"
+            height="44"
+            className="h-16 w-16"
+          />
           <p className="mt-3 text-sm text-brand-ink/70">{settings.store.tagline}</p>
           <p className="mt-3 text-sm text-brand-ink/70">{settings.store.address}</p>
         </div>
