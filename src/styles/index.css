@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-brand-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-magenta ring-offset-2;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+}
+
+@layer components {
+  .page-wrap {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-xl border border-black/5 bg-white shadow-card;
+  }
+  .input {
+    @apply w-full rounded-lg border border-black/15 bg-white px-3 py-2.5 text-sm text-brand-ink placeholder:text-black/40 focus:border-brand-magenta focus:outline-none focus:ring-2 focus:ring-brand-magenta/25;
+  }
+  .input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-200;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-brand-ink;
+  }
+  .link-muted {
+    @apply text-sm text-brand-ink/70 underline-offset-2 hover:text-brand-magenta hover:underline;
+  }
+}

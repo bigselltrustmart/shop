@@ -1,0 +1,97 @@
+{
+  "store": {
+    "name": "BigSell TrustMart",
+    "tagline": "Everyday things, honest prices.",
+    "phone": "+880 1700 000000",
+    "email": "support@bigselltrustmart.com",
+    "address": "Level 3, Shop Road, Dhaka 1205, Bangladesh",
+    "hours": "Saturday to Thursday, 10:00 to 19:00",
+    "currency": "BDT",
+    "social": {
+      "facebook": "https://facebook.com/",
+      "instagram": "https://instagram.com/"
+    }
+  },
+  "delivery": {
+    "dhakaCharge": 60,
+    "outsideCharge": 120,
+    "freeOver": 2000,
+    "daysDhaka": "1-2 working days",
+    "daysOutside": "2-4 working days"
+  },
+  "divisions": [
+    "Dhaka",
+    "Chattogram",
+    "Rajshahi",
+    "Khulna",
+    "Barishal",
+    "Sylhet",
+    "Rangpur",
+    "Mymensingh"
+  ],
+  "home": {
+    "hero": {
+      "image": "images/banners/hero.jpg",
+      "eyebrow": "Cash on Delivery",
+      "title": "Everyday things, honest prices",
+      "body": "Stationery, electronics, tea and coffee, accessories and cotton. Delivered to your door across Bangladesh.",
+      "cta": { "label": "Shop all products", "to": "/products" }
+    }
+  },
+  "policies": [
+    {
+      "slug": "shipping",
+      "title": "Shipping Policy",
+      "body": [
+        "We deliver inside Bangladesh only. Delivery inside Dhaka takes 1 to 2 working days. Other districts take 2 to 4 working days.",
+        "Delivery charge is 60 BDT inside Dhaka and 120 BDT outside Dhaka. Orders of 2000 BDT or more ship free.",
+        "Our team calls the number you give at checkout before dispatch. If we cannot reach you after three tries, the order is cancelled."
+      ]
+    },
+    {
+      "slug": "returns",
+      "title": "Return & Refund Policy",
+      "body": [
+        "You can ask for a return within 3 days of delivery if the item is damaged, wrong or not as described. Keep the item unused and in its packaging.",
+        "Call or message our helpline with the order ID and a photo of the item. We will arrange a pickup or a replacement.",
+        "Because orders are paid cash on delivery, a refund is paid back in cash or by mobile banking after we receive the item."
+      ]
+    },
+    {
+      "slug": "privacy",
+      "title": "Privacy Policy",
+      "body": [
+        "We collect only what we need to deliver your order: your name, phone number, address and, if you give it, your email.",
+        "We use the phone number to confirm the order and for delivery. We do not sell your data to any other company.",
+        "Order records are kept in our private store and are used for delivery, support and accounting."
+      ]
+    },
+    {
+      "slug": "terms",
+      "title": "Terms & Conditions",
+      "body": [
+        "By placing an order you agree to pay the full amount in cash when the order arrives.",
+        "Prices and stock can change. The price shown on the order confirmation is the price you pay.",
+        "We can cancel an order if the item is out of stock, if the address is not reachable or if we suspect fraud."
+      ]
+    },
+    {
+      "slug": "faq",
+      "title": "Frequently Asked Questions",
+      "body": [
+        "Do you take online payment? No. We accept cash on delivery only.",
+        "How do I track my order? Open Track Order and enter your order ID and the phone number you used at checkout.",
+        "Can I change my order? Call our helpline before the order is shipped. Once shipped, the order cannot be changed.",
+        "Is there a minimum order? No minimum order amount."
+      ]
+    }
+  ],
+  "about": {
+    "title": "About BigSell TrustMart",
+    "body": [
+      "BigSell TrustMart is an online marketplace for everyday things: stationery, electronics, tea and coffee, accessories and cotton.",
+      "We keep the catalogue small and the prices honest. Every order is paid cash on delivery, so you pay only when the item is in your hand.",
+      "Our team is in Dhaka. We pack orders ourselves and call every customer before dispatch."
+    ]
+  }
+}
