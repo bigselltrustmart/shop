@@ -52,12 +52,12 @@ check('accepts a valid COD order and recalculates prices', () => {
   assert.equal(result.ok, true, result.message)
   assert.match(result.orderId, /^TM-\d{6}-\d{5}$/)
   assert.match(result.invoiceNo, /^INV-\d{6}-\d{5}$/)
-  // 260 * 2 + (399 + 350) = 1269. Dhaka delivery 60. Browser prices ignored.
+  // 260 * 2 + (399 + 350) = 1269. No delivery charge is added. Browser prices ignored.
   assert.deepEqual(JSON.parse(JSON.stringify(result.totals)), {
     subtotal: 1269,
     discountTotal: 171,
-    deliveryCharge: 60,
-    total: 1329,
+    deliveryCharge: 0,
+    total: 1269,
     itemCount: 3,
   })
   assert.equal(service.rows('Orders').length, 1)
@@ -113,7 +113,7 @@ check('rejects a bad phone number and a zero quantity', () => {
   assert.equal(qty.ok, false)
 })
 
-check('applies free delivery over the threshold', () => {
+check('adds no delivery charge to the order total', () => {
   const service = createOrderService()
   const result = service.post(
     orderPayload({
@@ -121,13 +121,13 @@ check('applies free delivery over the threshold', () => {
       items: [{ productId: 'PRD-1003', variantId: 'VAR-1003-BLK', quantity: 1 }],
     })
   )
-  // PRD-1003 sells at 2450, over the 2000 free-delivery line.
+  // PRD-1003 sells at 2450. The delivery charge depends on location and courier.
   assert.equal(result.ok, true, result.message)
   assert.equal(result.totals.deliveryCharge, 0)
   assert.equal(result.totals.total, 2450)
 })
 
-check('charges outside-Dhaka delivery', () => {
+check('keeps the same total outside Dhaka', () => {
   const service = createOrderService()
   const result = service.post(
     orderPayload({
@@ -137,8 +137,8 @@ check('charges outside-Dhaka delivery', () => {
     })
   )
   assert.equal(result.ok, true, result.message)
-  assert.equal(result.totals.deliveryCharge, 120)
-  assert.equal(result.totals.total, 380)
+  assert.equal(result.totals.deliveryCharge, 0)
+  assert.equal(result.totals.total, 260)
 })
 
 check('tracks only with the matching phone', () => {

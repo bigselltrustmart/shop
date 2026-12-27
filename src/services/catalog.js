@@ -3,7 +3,7 @@ import categoriesJson from '../../data/categories.json'
 import settingsJson from '../../data/settings.json'
 
 export const settings = settingsJson
-export const deliveryRules = settingsJson.delivery
+export const deliveryChargeNote = settingsJson.delivery.chargeNote
 export const divisions = settingsJson.divisions
 
 export const categories = [...categoriesJson]
@@ -170,9 +170,3 @@ export function resolveCart(items) {
   return { lines, subtotal, issues }
 }
 
-export function deliveryChargeFor(subtotal, division) {
-  const { dhakaCharge, outsideCharge, freeOver } = deliveryRules
-  if (freeOver && subtotal >= freeOver) return 0
-  if (!division) return outsideCharge
-  return division === 'Dhaka' ? dhakaCharge : outsideCharge
-}

@@ -13,9 +13,10 @@
     }
   },
   "delivery": {
-    "dhakaCharge": 60,
-    "outsideCharge": 120,
-    "freeOver": 2000,
+    "chargeNote": "ডেলিভারি চার্জ আপনার লোকেশন ও কুরিয়ার সার্ভিসের উপর নির্ভরশীল।",
+    "dhakaCharge": 0,
+    "outsideCharge": 0,
+    "freeOver": 0,
     "daysDhaka": "1-2 working days",
     "daysOutside": "2-4 working days"
   },
@@ -44,7 +45,7 @@
       "title": "Shipping Policy",
       "body": [
         "We deliver inside Bangladesh only. Delivery inside Dhaka takes 1 to 2 working days. Other districts take 2 to 4 working days.",
-        "Delivery charge is 60 BDT inside Dhaka and 120 BDT outside Dhaka. Orders of 2000 BDT or more ship free.",
+        "ডেলিভারি চার্জ আপনার লোকেশন ও কুরিয়ার সার্ভিসের উপর নির্ভরশীল।",
         "Our team calls the number you give at checkout before dispatch. If we cannot reach you after three tries, the order is cancelled."
       ]
     },

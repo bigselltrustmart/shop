@@ -180,11 +180,12 @@ function buildNotification_(order, channel) {
     '</table>' +
     '<p>Subtotal ' +
     money_(order.subtotal) +
-    ' · Delivery ' +
-    money_(order.deliveryCharge) +
     ' · <strong>Total ' +
     money_(order.grandTotal) +
     '</strong></p>' +
+    (Number(order.deliveryCharge) > 0
+      ? '<p>Delivery ' + money_(order.deliveryCharge) + '</p>'
+      : '<p>ডেলিভারি চার্জ আপনার লোকেশন ও কুরিয়ার সার্ভিসের উপর নির্ভরশীল।</p>') +
     '<p><a href="' +
     trackUrl +
     '">Track this order</a></p>' +

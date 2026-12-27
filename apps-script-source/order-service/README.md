@@ -101,8 +101,10 @@ show to a customer.
 ## Rules the service enforces
 
 - Only Cash on Delivery is accepted.
-- Prices, option price differences and delivery charge come from the
-  GitHub catalogue. The browser payload carries ids and quantities only.
+- Prices and option price differences come from the GitHub catalogue. The
+  browser payload carries ids and quantities only. No delivery charge is added
+  to the online total: the delivery charge depends on the customer location
+  and the courier service.
 - Quantity is a whole number from 1 to 20 per line, at most 30 lines and 100
   items. A maximum of 5 orders per phone number per hour is allowed.
 - An order row is saved once per idempotency key. A repeated request returns

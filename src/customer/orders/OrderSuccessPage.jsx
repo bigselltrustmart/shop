@@ -1,6 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { formatBDT } from '../../utils/format.js'
-import { settings } from '../../services/catalog.js'
+import { deliveryChargeNote, settings } from '../../services/catalog.js'
 import { Container, LinkButton } from '../../components/ui.jsx'
 
 export default function OrderSuccessPage() {
@@ -46,15 +46,18 @@ export default function OrderSuccessPage() {
                   <dt className="text-black/60">Subtotal</dt>
                   <dd>{formatBDT(order.totals?.subtotal)}</dd>
                 </div>
-                <div className="flex justify-between">
-                  <dt className="text-black/60">Delivery</dt>
-                  <dd>{order.totals?.deliveryCharge === 0 ? 'Free' : formatBDT(order.totals?.deliveryCharge)}</dd>
-                </div>
+                {order.totals?.deliveryCharge > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-black/60">Delivery</dt>
+                    <dd>{formatBDT(order.totals.deliveryCharge)}</dd>
+                  </div>
+                )}
                 <div className="flex justify-between text-base">
                   <dt className="font-bold">Total</dt>
                   <dd className="font-bold text-brand-magenta">{formatBDT(order.totals?.total)}</dd>
                 </div>
               </dl>
+              <p className="mt-2 text-xs text-black/60">{deliveryChargeNote}</p>
 
               {order.customer && (
                 <div className="mt-5 text-sm">

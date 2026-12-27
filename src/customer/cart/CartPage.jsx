@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { deliveryChargeFor, resolveCart } from '../../services/catalog.js'
+import { deliveryChargeNote, resolveCart } from '../../services/catalog.js'
 import { formatBDT, assetUrl } from '../../utils/format.js'
 import { useCart } from '../../store/cart.js'
 import { Breadcrumbs, Button, Container, EmptyState, LinkButton } from '../../components/ui.jsx'
@@ -11,8 +11,7 @@ export default function CartPage() {
   const clear = useCart((state) => state.clear)
 
   const { lines, subtotal, issues } = resolveCart(items)
-  const deliveryCharge = lines.length ? deliveryChargeFor(subtotal, 'Dhaka') : 0
-  const total = subtotal + deliveryCharge
+  const total = subtotal
 
   if (items.length === 0) {
     return (
@@ -121,17 +120,13 @@ export default function CartPage() {
               <dt className="text-black/60">Subtotal ({lines.length} items)</dt>
               <dd className="font-medium">{formatBDT(subtotal)}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-black/60">Delivery (estimate)</dt>
-              <dd className="font-medium">{deliveryCharge === 0 ? 'Free' : formatBDT(deliveryCharge)}</dd>
-            </div>
             <div className="flex justify-between border-t border-black/10 pt-2 text-base">
               <dt className="font-bold">Total</dt>
               <dd className="font-bold text-brand-magenta">{formatBDT(total)}</dd>
             </div>
           </dl>
           <p className="mt-2 text-xs text-black/50">
-            Delivery charge is set at checkout from your division. Final prices are checked again when the order is placed.
+            {deliveryChargeNote} Final prices are checked again when the order is placed.
           </p>
           <LinkButton to="/checkout" size="lg" className="mt-4 w-full">
             Continue to checkout

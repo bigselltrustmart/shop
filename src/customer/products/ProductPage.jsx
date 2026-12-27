@@ -8,6 +8,7 @@ import {
   regularPrice,
   basePrice,
   settings,
+  deliveryChargeNote,
 } from '../../services/catalog.js'
 import { formatBDT, discountPercent } from '../../utils/format.js'
 import ProductGallery from '../../components/product-gallery/ProductGallery.jsx'
@@ -185,7 +186,7 @@ export default function ProductPage() {
             </div>
             <div>
               <dt className="font-semibold">Delivery charge</dt>
-              <dd className="text-black/60">৳{settings.delivery.dhakaCharge} Dhaka, ৳{settings.delivery.outsideCharge} outside</dd>
+              <dd className="text-black/60">{deliveryChargeNote}</dd>
             </div>
             <div>
               <dt className="font-semibold">Return</dt>

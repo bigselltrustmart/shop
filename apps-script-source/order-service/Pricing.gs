@@ -23,9 +23,10 @@ function loadCatalogue_() {
     divisions: (settings && settings.divisions) || [],
     store: (settings && settings.store) || {},
     delivery: {
-      dhakaCharge: Number(delivery.dhakaCharge === undefined ? 60 : delivery.dhakaCharge),
-      outsideCharge: Number(delivery.outsideCharge === undefined ? 120 : delivery.outsideCharge),
-      freeOver: Number(delivery.freeOver === undefined ? 2000 : delivery.freeOver),
+      dhakaCharge: Number(delivery.dhakaCharge === undefined ? 0 : delivery.dhakaCharge),
+      outsideCharge: Number(delivery.outsideCharge === undefined ? 0 : delivery.outsideCharge),
+      freeOver: Number(delivery.freeOver === undefined ? 0 : delivery.freeOver),
+      chargeNote: String(delivery.chargeNote || ''),
     },
   }
 }

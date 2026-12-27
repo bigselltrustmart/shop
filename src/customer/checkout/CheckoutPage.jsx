@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { deliveryChargeFor, divisions, resolveCart, settings } from '../../services/catalog.js'
+import { deliveryChargeNote, divisions, resolveCart } from '../../services/catalog.js'
 import { createIdempotencyKey, isOrderServiceConfigured, submitOrder } from '../../services/orders.js'
 import { formatBDT } from '../../utils/format.js'
 import { useCart } from '../../store/cart.js'
@@ -43,8 +43,7 @@ export default function CheckoutPage() {
   const summaryRef = useRef(null)
 
   const { lines, subtotal, issues } = resolveCart(items)
-  const deliveryCharge = deliveryChargeFor(subtotal, form.division)
-  const total = subtotal + deliveryCharge
+  const total = subtotal
 
   useEffect(() => {
     if (!isOrderServiceConfigured) return
@@ -118,7 +117,7 @@ export default function CheckoutPage() {
           orderId: result.orderId,
           invoiceNo: result.invoiceNo,
           invoiceUrl: result.invoiceUrl || null,
-          totals: result.totals || { subtotal, deliveryCharge, total },
+          totals: result.totals || { subtotal, deliveryCharge: 0, total },
           customer: { name: form.name.trim(), phone: form.phone.trim(), address: form.address.trim(), district: form.district.trim(), division: form.division },
           items: lines.map((line) => ({
             name: line.product.name,
@@ -339,17 +338,13 @@ export default function CheckoutPage() {
               <dt className="text-black/60">Subtotal</dt>
               <dd>{formatBDT(subtotal)}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-black/60">Delivery{form.division ? ` (${form.division})` : ''}</dt>
-              <dd>{deliveryCharge === 0 ? 'Free' : formatBDT(deliveryCharge)}</dd>
-            </div>
             <div className="flex justify-between text-base">
               <dt className="font-bold">Total to pay</dt>
               <dd className="font-bold text-brand-magenta">{formatBDT(total)}</dd>
             </div>
           </dl>
           <p className="mt-2 text-xs text-black/50">
-            Delivery is free for orders of {formatBDT(settings.delivery.freeOver)} or more. The server recalculates prices and totals before it saves the order.
+            {deliveryChargeNote} The server recalculates prices and totals before it saves the order.
           </p>
           <Link to="/cart" className="link-muted mt-3 inline-block">
             Edit cart

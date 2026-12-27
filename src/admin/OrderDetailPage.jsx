@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { STATUS_FLOW, adminCall } from '../services/admin.js'
 import { formatBDT } from '../utils/format.js'
+import { deliveryChargeNote } from '../services/catalog.js'
 import { Button, ErrorState, Spinner } from '../components/ui.jsx'
 import { AdminHeading, Notice, Panel, StatusBadge, formatDate } from './shared.jsx'
 
@@ -165,8 +166,10 @@ export default function OrderDetailPage() {
                 <dd>{formatBDT(order.totals?.subtotal || 0)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-black/60">Delivery</dt>
-                <dd>{formatBDT(order.totals?.deliveryCharge || 0)}</dd>
+                <dt className="text-black/60">Delivery charge</dt>
+                <dd className={order.totals?.deliveryCharge > 0 ? '' : 'max-w-[220px] text-right text-xs text-black/60'}>
+                  {order.totals?.deliveryCharge > 0 ? formatBDT(order.totals.deliveryCharge) : deliveryChargeNote}
+                </dd>
               </div>
               <div className="flex justify-between border-t border-black/10 pt-1 text-base font-bold">
                 <dt>COD total</dt>

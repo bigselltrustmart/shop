@@ -115,7 +115,7 @@ export function SettingsPage() {
 
   return (
     <>
-      <JsonFileEditor file="settings" title="Settings" description="Store contact, delivery charges, policies and the hero banner." />
+      <JsonFileEditor file="settings" title="Settings" description="Store contact, delivery note, policies and the hero banner." />
 
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         <Panel title="Order service" description="Google Apps Script + Google Sheets">
