@@ -3,7 +3,6 @@
  * Paste this file into the Apps Script editor as Code.gs.
  * Source backup lives in this folder, one .gs file per duty.
  */
-
 // ===== Utils.gs =====
 /**
  * BigSell TrustMart order service — shared helpers.
@@ -893,9 +892,11 @@ function buildInvoiceHtml_(order, items, options) {
     '</tbody></table>' +
     '<div class="totals"><div><span>Subtotal</span><span>' +
     money_(order.subtotal) +
-    '</span></div><div><span>Delivery</span><span>' +
-    money_(order.deliveryCharge) +
-    '</span></div><div class="grand"><span>Total to pay</span><span>' +
+    '</span></div>' +
+    (Number(order.deliveryCharge) > 0
+      ? '<div><span>Delivery</span><span>' + money_(order.deliveryCharge) + '</span></div>'
+      : '<div><span>Delivery charge</span><span>ডেলিভারি চার্জ আপনার লোকেশন ও কুরিয়ার সার্ভিসের উপর নির্ভরশীল।</span></div>') +
+    '<div class="grand"><span>Total to pay</span><span>' +
     money_(order.grandTotal) +
     '</span></div></div>' +
     '<div class="note"><strong>Payment: Cash on Delivery.</strong> Pay the delivery person when the parcel arrives. ' +
@@ -1109,11 +1110,12 @@ function buildNotification_(order, channel) {
     '</table>' +
     '<p>Subtotal ' +
     money_(order.subtotal) +
-    ' · Delivery ' +
-    money_(order.deliveryCharge) +
     ' · <strong>Total ' +
     money_(order.grandTotal) +
     '</strong></p>' +
+    (Number(order.deliveryCharge) > 0
+      ? '<p>Delivery ' + money_(order.deliveryCharge) + '</p>'
+      : '<p>ডেলিভারি চার্জ আপনার লোকেশন ও কুরিয়ার সার্ভিসের উপর নির্ভরশীল।</p>') +
     '<p><a href="' +
     trackUrl +
     '">Track this order</a></p>' +
